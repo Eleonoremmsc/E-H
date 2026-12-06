@@ -442,8 +442,14 @@ Three rules:
   (`Bist du das?`, `Dein Name`, `Hallo {name}, du bist für {count} bestätigt.`).
   Mixing du for an individual with ihr for the invited household is ordinary
   German, not an inconsistency; *ihr* in those strings would be wrong.
-  Beware the lowercase `ihnen` / `ihre` in `rsvp_guests_note` — that is *them* /
-  *their*, referring to the other guests on the invitation, not an address.
+  Beware the lowercase `ihnen` in `rsvp_guests_note` — that is *them*,
+  referring to the other guests on the invitation, not an address.
+
+`rsvp_guests_note` and `rsvp_add` are the only things telling a guest that the
+"add a guest" button is for people who were **invited** and not for a plus-one
+of their own. Both say "invited alongside you" / "invited with you" on purpose,
+once in the note and once on the button, and neither states it as a rule. Keep
+that sense if either is reworded.
 - "**Website**", never "site".
 
 ---

@@ -991,11 +991,15 @@
           <span class="rsvp-sub-title" data-i18n="rsvp_guests_label">Guests</span>
         </div>
 
-        <p class="rsvp-guests-note" data-i18n="rsvp_guests_note">Please fill in the details for all guests invited with you, so we can send each person their invitation.</p>
+        <!-- "invited alongside you" is doing real work here: it is the only
+             thing telling a guest that this is not a place to add a plus-one
+             who was not invited. It is said once in the note and once on the
+             button, politely, rather than as a rule. -->
+        <p class="rsvp-guests-note" data-i18n="rsvp_guests_note">This is for the people invited alongside you — please add each of them, so that we can write to everyone by name.</p>
 
         <div id="attendees-list"></div>
         <button type="button" id="add-attendee-btn" class="btn-add">
-          <span data-i18n="rsvp_add">+ Add the response for another guest in your household</span>
+          <span data-i18n="rsvp_add">+ Add someone invited with you</span>
         </button>
 
         <div class="rsvp-divider"></div>
