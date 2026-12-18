@@ -256,6 +256,71 @@ the reply that has not been attached to anybody. A child whose
 `relationship` was left blank also stays there, which is the safe direction:
 reported, never hidden.
 
+### The gift list
+
+Three tabs, all created by `setupGiftList()`: **`Cadeaux`** (one row per
+gift, you edit it), **`Contributions`** (written by the site) and
+**`Config`** (the bank details).
+
+**The bank details live in `Config`, never in the repo.** The repo is public
+and git keeps a file after it is deleted. `listGifts()` sends the page only
+what a guest needs in order to pay; the `bcc` address is ours and is
+deliberately not among them.
+
+**No money moves through this site and no card details touch it.** A guest is
+shown where to send a transfer and which reference to quote. Everything after
+that happens in a bank.
+
+Two rules follow from the endpoint taking unauthenticated posts:
+
+- **The price is read from `Cadeaux`, never from the request.** A posted price
+  would be a price anyone could choose. The page sends a gift id and an
+  amount, nothing else about the gift.
+- **`Reçu` is never set from the web.** The site can only ever write
+  `Annoncé`. Money is confirmed by you, against your statement, by editing
+  `Statut`. Setting it to `Annulé` takes that row out of every total.
+
+`montant_recu` is summed from `Contributions` on every read rather than kept
+as a running total on `Cadeaux`: a running total drifts the moment a row is
+edited or deleted by hand.
+
+**There is one action, not two, and that is the whole design.** An earlier
+draft had the guest press "J'ai effectué le paiement" after paying. Two
+separate actions where the second is optional fails both ways — pay and
+forget to click, and you have money with no idea what it was for; click
+meaning to pay later, and the gift is marked while nothing arrives. One
+action records the contribution, mints the reference and emails the bank
+details, so the details only ever reach a guest already attached to a record
+you hold. "Je participe" is also true at the moment it is pressed, which
+"J'ai effectué le paiement" never was.
+
+**The confirmation email is a receipt, not a thank-you** — the thank-you is
+written by hand and posted. So it carries no sign-off from Eléonore and
+Hubert, because a receipt does not come from a person, and the only "thank
+you" left in it is the functional one asking for the reference. It repeats
+the bank details on purpose: someone who means to pay later then has the
+IBAN and their own reference in their inbox rather than on a page they have
+closed. German uses **du**, not *ihr* — it names one person, the same case
+as the "is this you?" step.
+
+**The gifts are contributions, not purchases.** There are no merchant links
+and there is nothing to carry to Provence; the list says so in all three
+languages, because the alternative is a pile of boxes on the day.
+
+### Staging
+
+`IS_STAGING` in `script.js` is worked out from the hostname: a Netlify branch
+deploy (`staging--…`), a deploy preview (`deploy-preview-N--…`), or a
+`file://` page. There is no build step and so no environment variables, and
+doing it this way round means **the staging page is never given the live
+endpoint at all** — a test contribution cannot reach the real sheet however
+badly the rest behaves.
+
+`index.html` already carries `noindex, nofollow`, so a staging URL inherits
+it. Creating a *second* Apps Script deployment for staging is the one time
+**"New deployment" is the right button**; it is only the live script where
+that mints a new URL and silently strands the site.
+
 ### Contact details from the replies
 
 `previewRsvpContacts()` / `importRsvpContacts()` copy email, address and
@@ -422,7 +487,7 @@ than French** — test all three after any nav change, not just English.
 
 Three rules:
 
-1. **All three languages must stay in parity** — same keys, same count. Currently 257 each.
+1. **All three languages must stay in parity** — same keys, same count. Currently 297 each.
 2. **`applyLang()` assigns `textContent`, not `innerHTML`.** HTML entities render
    literally: write `&`, never `&amp;`. This has caused a visible bug before
    ("Trauung &amp; Empfang").

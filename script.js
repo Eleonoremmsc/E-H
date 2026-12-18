@@ -69,7 +69,7 @@ const T = {
     nav_staying:         'Coming & staying',
     nav_gifts:           'Gift list',
     gifts_title:         'Gift list',
-    gifts_intro:         'Your presence is the whole of it, and nothing here is expected. If you would like to mark the day with something, these are our ideas.',
+    gifts_intro:         'Your presence is the whole of it, and nothing here is expected. If you would like to mark the day with something, these are our ideas — contributions towards them, with nothing to bring on the day.',
     gifts_filter_cat:    'Category',
     gifts_loading:       'Loading the list…',
     gifts_failed:        'The list would not load just now. Please try again in a moment.',
@@ -96,11 +96,11 @@ const T = {
     gifts_pay_amount:    'Amount',
     gifts_pay_ref:       'Reference',
     gifts_pay_refnote:   'Please put {ref} in the reference field — it is how we will recognise your gift.',
-    gifts_declare_note:  'Once the transfer is on its way, let us know here so that we can take the gift off the list.',
-    gifts_declare:       'I have sent the payment',
+    gifts_declare_note:  'We will email you these details with your reference, so that you have them to hand when you make the transfer.',
+    gifts_declare:       'Confirm my contribution',
     gifts_declaring:     'One moment…',
     gifts_thanks:        'Thank you.',
-    gifts_thanks_body:   'We have noted it under {ref}. You will have a word from us by email, and a longer one in person.',
+    gifts_thanks_body:   'Recorded under {ref}. The bank details and your reference are on their way to your inbox.',
     gifts_err_amount:    'Please give an amount.',
     gifts_err_name:      'Please tell us your name.',
     gifts_err_email:     'Please check the email address.',
@@ -369,7 +369,7 @@ const T = {
     nav_staying:         'Venir & loger',
     nav_gifts:           'Liste de mariage',
     gifts_title:         'Liste de mariage',
-    gifts_intro:         "Votre présence est l'essentiel, et rien ici n'est attendu. Si vous souhaitez marquer le jour par un geste, voici nos idées.",
+    gifts_intro:         "Votre prÃ©sence est l'essentiel, et rien ici n'est attendu. Si vous souhaitez marquer le jour par un geste, voici nos idÃ©es — il s'agit de participations, rien n'est Ã  apporter le jour J.",
     gifts_filter_cat:    'Catégorie',
     gifts_loading:       'Chargement de la liste…',
     gifts_failed:        "La liste n'a pas pu se charger. Merci de réessayer dans un instant.",
@@ -396,11 +396,11 @@ const T = {
     gifts_pay_amount:    'Montant',
     gifts_pay_ref:       'Référence',
     gifts_pay_refnote:   "Merci d'indiquer {ref} en référence du virement — c'est ce qui nous permet de reconnaître votre cadeau.",
-    gifts_declare_note:  'Une fois le virement effectué, dites-le nous ici afin que nous puissions retirer le cadeau de la liste.',
-    gifts_declare:       "J'ai effectué le paiement",
+    gifts_declare_note:  "Nous vous envoyons ces informations et votre référence par email, afin que vous les ayez au moment du virement.",
+    gifts_declare:       'Je participe',
     gifts_declaring:     'Un instant…',
     gifts_thanks:        'Grand merci.',
-    gifts_thanks_body:   "Nous l'avons noté sous la référence {ref}. Vous recevrez un mot de notre part par email, et un plus long de vive voix.",
+    gifts_thanks_body:   "Enregistré sous la référence {ref}. Les coordonnées bancaires et votre référence arrivent dans votre boîte mail.",
     gifts_err_amount:    "Merci d'indiquer un montant.",
     gifts_err_name:      'Merci de nous indiquer votre nom.',
     gifts_err_email:     "Merci de vérifier l'adresse email.",
@@ -669,7 +669,7 @@ const T = {
     nav_staying:         'Anreise & Unterkunft',
     nav_gifts:           'Hochzeitsliste',
     gifts_title:         'Hochzeitsliste',
-    gifts_intro:         'Eure Anwesenheit ist das Wichtigste, und nichts davon wird erwartet. Wer den Tag mit einer Kleinigkeit begleiten möchte, findet hier unsere Ideen.',
+    gifts_intro:         'Eure Anwesenheit ist das Wichtigste, und nichts davon wird erwartet. Wer den Tag mit einer Kleinigkeit begleiten mÃ¶chte, findet hier unsere Ideen — es geht um BeitrÃ¤ge dazu, mitzubringen ist nichts.',
     gifts_filter_cat:    'Kategorie',
     gifts_loading:       'Die Liste wird geladen…',
     gifts_failed:        'Die Liste ließ sich gerade nicht laden. Bitte versucht es gleich noch einmal.',
@@ -696,11 +696,11 @@ const T = {
     gifts_pay_amount:    'Betrag',
     gifts_pay_ref:       'Verwendungszweck',
     gifts_pay_refnote:   'Bitte gebt {ref} als Verwendungszweck an — daran erkennen wir euer Geschenk.',
-    gifts_declare_note:  'Sobald die Überweisung unterwegs ist, sagt uns hier Bescheid, damit wir das Geschenk von der Liste nehmen können.',
-    gifts_declare:       'Ich habe die Zahlung ausgeführt',
+    gifts_declare_note:  'Wir senden dir diese Angaben und deine Referenz per E-Mail, damit du sie bei der Überweisung zur Hand hast.',
+    gifts_declare:       'Ich beteilige mich',
     gifts_declaring:     'Einen Moment…',
     gifts_thanks:        'Vielen Dank.',
-    gifts_thanks_body:   'Wir haben es unter {ref} vermerkt. Ihr bekommt ein paar Worte von uns per E-Mail und längere persönlich.',
+    gifts_thanks_body:   'Unter {ref} erfasst. Die Bankverbindung und deine Referenz sind unterwegs in dein Postfach.',
     gifts_err_amount:    'Bitte gebt einen Betrag an.',
     gifts_err_name:      'Bitte nennt uns euren Namen.',
     gifts_err_email:     'Bitte prüft die E-Mail-Adresse.',
@@ -2371,7 +2371,23 @@ function clearRecognition(userInitiated) {
 // GIFTS_ENDPOINT is left empty until the sheet is live; getGifts() then
 // serves GIFTS_PREVIEW so the page can be designed and reviewed. Pointing it
 // at the real feed is the only change needed.
-const GIFTS_ENDPOINT  = '';
+// There is no build step, so there are no environment variables: the page
+// works out for itself where it is running. A branch deploy on Netlify is
+// served from staging--… or deploy-preview-N--…, and a file:// page is this
+// laptop. Anywhere else is the real site.
+//
+// The point of doing it this way round is that the staging page is never
+// given the live URL at all, so a test contribution cannot reach the real
+// sheet however badly the rest of this behaves.
+const IS_STAGING = location.protocol === 'file:' ||
+                   /^(staging|deploy-preview)/.test(location.hostname);
+
+// Empty until the Apps Script is deployed; getGifts() then serves
+// GIFTS_PREVIEW so the page still renders. Paste the Web App URL here —
+// the same one as RSVP_ENDPOINT if Code.gs is deployed once for both.
+const GIFTS_ENDPOINT_LIVE = '';
+const GIFTS_ENDPOINT_TEST = '';
+const GIFTS_ENDPOINT  = IS_STAGING ? GIFTS_ENDPOINT_TEST : GIFTS_ENDPOINT_LIVE;
 const GIFTS_CACHE_KEY = 'weddingGiftsCache';
 const GIFTS_CACHE_MS  = 3 * 60 * 1000;
 

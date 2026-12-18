@@ -46,6 +46,8 @@ function doPost(e) {
     else if (action === 'lookupByToken') result = lookupByToken(data);
     else if (action === 'addSong')       result = addSong(data);
     else if (action === 'listSongs')     result = listSongs();
+    else if (action === 'listGifts')     result = listGifts();
+    else if (action === 'addContribution') result = addContribution(data);
     else                                  result = { error: 'Unknown action' };
     return jsonOut(result);
   } catch (err) {
@@ -3071,4 +3073,273 @@ function runRsvpContactImport(apply) {
              'filled ' + filled + ' · already the same ' + already + ' · conflicts ' + conflict);
   Logger.log('Full report on the "' + CONTACT_REPORT_TAB + '" tab.');
   if (!apply) Logger.log('Run importRsvpContacts() to apply.');
+}
+
+// ══════════════════════════════════════════════════
+// THE GIFT LIST
+//
+// Three tabs, all created by setupGiftList():
+//
+//   Cadeaux        one row per gift. You edit this.
+//   Contributions  one row per contribution. Written by the site; the only
+//                  column you touch is Statut.
+//   Config         the bank details. They live here and NOT in the
+//                  repository, which is public and whose history keeps a
+//                  file long after it is deleted.
+//
+// Money is never taken by this site and no card details pass through it. A
+// guest is shown where to send a transfer and told the reference to quote;
+// everything after that happens in your bank, not here.
+//
+// The endpoint accepts unauthenticated posts, so two rules hold:
+//   · the price is read from Cadeaux, never from the request. A posted
+//     price would be a price anyone could choose.
+//   · "Reçu" is never set from the web. The site can only ever record
+//     "Annoncé"; money is confirmed by you, against your statement.
+// ══════════════════════════════════════════════════
+
+const GIFTS_NAME   = 'Cadeaux';
+const CONTRIB_NAME = 'Contributions';
+const CONFIG_NAME  = 'Config';
+
+const GIFT_HEADERS    = ['id', 'nom', 'description', 'categorie', 'prix',
+                         'image_url', 'montant_recu', 'statut'];
+const CONTRIB_HEADERS = ['Référence', 'Reçu le', 'Cadeau', 'Montant', 'Statut',
+                         'Nom', 'Email', 'Message', 'Moyen', 'Household', 'Note'];
+
+function setupGiftList() {
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+
+  let g = ss.getSheetByName(GIFTS_NAME);
+  if (!g) {
+    g = ss.insertSheet(GIFTS_NAME);
+    g.appendRow(GIFT_HEADERS);
+    g.appendRow(['G01', 'Un dîner chez un vigneron',
+                 'Une longue table, du Gigondas, et personne pour nous presser.',
+                 'Voyage de noces', 180, '', 0, '']);
+    g.appendRow(['LIBRE', 'Cagnotte libre',
+                 'Si rien ne vous parle dans la liste, ceci rejoint le pot commun.',
+                 '', 0, '', 0, '']);
+    g.setFrozenRows(1);
+  }
+
+  let c = ss.getSheetByName(CONTRIB_NAME);
+  if (!c) {
+    c = ss.insertSheet(CONTRIB_NAME);
+    c.appendRow(CONTRIB_HEADERS);
+    c.setFrozenRows(1);
+  }
+
+  let cfg = ss.getSheetByName(CONFIG_NAME);
+  if (!cfg) {
+    cfg = ss.insertSheet(CONFIG_NAME);
+    cfg.appendRow(['clé', 'valeur']);
+    [['beneficiaire', 'Éléonore & Hubert'],
+     ['iban', ''], ['bic', ''], ['wero', ''], ['paypal', ''],
+     ['bcc', '']].forEach(function (r) { cfg.appendRow(r); });
+    cfg.setFrozenRows(1);
+  }
+
+  Logger.log('Ready. Fill in Config (iban, wero, bcc), then add your gifts to "' +
+             GIFTS_NAME + '". Nothing here is public until you deploy.');
+}
+
+function giftConfig() {
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(CONFIG_NAME);
+  const out = {};
+  if (!sh) return out;
+  sh.getDataRange().getValues().slice(1).forEach(function (r) {
+    const k = (r[0] || '').toString().trim().toLowerCase();
+    if (k) out[k] = (r[1] == null ? '' : r[1]).toString().trim();
+  });
+  return out;
+}
+
+// The amount a gift has actually been promised, summed here from the
+// Contributions tab rather than kept as a running total on Cadeaux: a
+// running total drifts the moment a row is edited or deleted by hand.
+function giftTotals() {
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(CONTRIB_NAME);
+  const out = {};
+  if (!sh || sh.getLastRow() < 2) return out;
+  const rows = sh.getDataRange().getValues();
+  const head = rows[0].map(function (h) { return (h || '').toString().trim(); });
+  const cGift = head.indexOf('Cadeau'), cAmt = head.indexOf('Montant'),
+        cSt   = head.indexOf('Statut');
+  rows.slice(1).forEach(function (r) {
+    const id = (r[cGift] || '').toString().trim();
+    const st = (r[cSt] || '').toString().trim().toLowerCase();
+    if (!id || st === 'annulé' || st === 'annule') return;   // a cancelled row counts for nothing
+    out[id] = (out[id] || 0) + (Number(r[cAmt]) || 0);
+  });
+  return out;
+}
+
+function listGifts() {
+  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(GIFTS_NAME);
+  if (!sh) return { error: 'No "' + GIFTS_NAME + '" tab. Run setupGiftList() first.' };
+  const rows = sh.getDataRange().getValues();
+  const head = rows[0].map(function (h) { return (h || '').toString().trim().toLowerCase(); });
+  const col  = function (n) { return head.indexOf(n); };
+  const totals = giftTotals();
+
+  const cadeaux = [];
+  rows.slice(1).forEach(function (r) {
+    const id = (r[col('id')] || '').toString().trim();
+    if (!id) return;
+    const prix = Number(r[col('prix')]) || 0;
+    const recu = totals[id] || 0;
+    cadeaux.push({
+      id: id,
+      nom:          (r[col('nom')] || '').toString(),
+      description:  (r[col('description')] || '').toString(),
+      categorie:    (r[col('categorie')] || '').toString(),
+      prix:         prix,
+      image_url:    (r[col('image_url')] || '').toString(),
+      montant_recu: recu,
+      statut:       prix === 0 ? 'libre' : (recu >= prix ? 'finance' : (recu > 0 ? 'partiel' : 'disponible'))
+    });
+  });
+
+  const cfg = giftConfig();
+  return {
+    // Only what a guest needs in order to pay. The bcc address is ours and
+    // is deliberately not among them.
+    paiement: { beneficiaire: cfg.beneficiaire || SENDER_NAME, iban: cfg.iban || '',
+                bic: cfg.bic || '', wero: cfg.wero || '', paypal: cfg.paypal || '' },
+    cadeaux: cadeaux
+  };
+}
+
+function giftReferenceCode() {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // no O/0, no I/1: these get read aloud
+  let s = '';
+  for (let i = 0; i < 4; i++) s += A.charAt(Math.floor(Math.random() * A.length));
+  return 'EH-' + s;
+}
+
+function addContribution(data) {
+  const amount = Math.round(Number(data && data.amount) || 0);
+  const giftId = (data && data.giftId || '').toString().trim();
+  const name   = (data && data.name   || '').toString().trim();
+  const email  = (data && data.email  || '').toString().trim();
+  if (!giftId)                return { error: 'No gift' };
+  if (!(amount > 0))          return { error: 'No amount' };
+  if (!name)                  return { error: 'No name' };
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: 'Bad email' };
+
+  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const gs = ss.getSheetByName(GIFTS_NAME);
+  if (!gs) return { error: 'No gift list' };
+
+  // The gift is looked up here, and its name and price come from the sheet.
+  const rows = gs.getDataRange().getValues();
+  const head = rows[0].map(function (h) { return (h || '').toString().trim().toLowerCase(); });
+  let gift = null;
+  rows.slice(1).forEach(function (r) {
+    if ((r[head.indexOf('id')] || '').toString().trim() === giftId) {
+      gift = { nom: (r[head.indexOf('nom')] || '').toString(),
+               prix: Number(r[head.indexOf('prix')]) || 0 };
+    }
+  });
+  if (!gift) return { error: 'Unknown gift' };
+
+  const cs = ss.getSheetByName(CONTRIB_NAME);
+  if (!cs) return { error: 'No contributions tab. Run setupGiftList().' };
+  ensureHeaders(cs, CONTRIB_HEADERS);
+
+  const ref = giftReferenceCode();
+  cs.appendRow([ref, new Date(), giftId, amount, 'Annoncé', name, email,
+                (data.message || '').toString(), (data.method || '').toString(),
+                (data.household || '').toString(), '']);
+
+  const cfg = giftConfig();
+  try { sendGiftEmail(data, gift, amount, ref, cfg); }
+  catch (e) { /* a mail that will not send must not lose the contribution */ }
+
+  return { success: true, reference: ref };
+}
+
+// A receipt, not a thank-you: the thank-you is written by hand and posted.
+// So there is no sign-off from Eléonore and Hubert here — a receipt does not
+// come from a person — and the only "thank you" left is the functional one
+// asking for the reference.
+//
+// The bank details are repeated in the email on purpose. Someone who means
+// to pay later then has the IBAN and their own reference in their inbox
+// rather than on a page they have closed, which is the single thing most
+// likely to make a transfer arrive, and arrive matchable.
+const GIFT_EMAIL = {
+  en: {
+    subject: 'Your contribution – Éléonore & Hubert\u2019s gift list',
+    hello:   function (n) { return 'Hello ' + n + ','; },
+    intro:   'We have recorded your contribution to Éléonore & Hubert\u2019s gift list.',
+    yours:   'Your contribution:',
+    bank:    'Bank details for the transfer:',
+    lGift: 'Gift', lAmount: 'Amount', lRef: 'Reference', lDate: 'Date',
+    lName: 'Account name', lIban: 'IBAN', lBic: 'BIC', lWero: 'Wero',
+    close:   function (r) {
+      return 'Please quote the reference ' + r + ' with your transfer: it is what lets us ' +
+             'match your contribution to the payment received.';
+    },
+    foot:    'Gift list · eleonorehubert2027.netlify.app'
+  },
+  fr: {
+    subject: 'Votre participation – Liste de mariage d\u2019Éléonore & Hubert',
+    hello:   function (n) { return 'Bonjour ' + n + ','; },
+    intro:   'Nous avons bien enregistré votre participation à la liste de mariage d\u2019Éléonore & Hubert.',
+    yours:   'Votre participation :',
+    bank:    'Coordonnées pour le virement :',
+    lGift: 'Cadeau', lAmount: 'Montant', lRef: 'Référence', lDate: 'Date',
+    lName: 'Bénéficiaire', lIban: 'IBAN', lBic: 'BIC', lWero: 'Wero',
+    close:   function (r) {
+      return 'Merci d\u2019indiquer la référence ' + r + ' lors du virement : c\u2019est elle qui nous ' +
+             'permet de rapprocher votre participation du paiement reçu.';
+    },
+    foot:    'Liste de mariage · eleonorehubert2027.netlify.app'
+  },
+  // du, not ihr: this names one person, the same case as the "is this you?"
+  // step. German would normally reach for Sie here, but the site has none.
+  de: {
+    subject: 'Dein Beitrag – Hochzeitsliste von Éléonore & Hubert',
+    hello:   function (n) { return 'Hallo ' + n + ','; },
+    intro:   'wir haben deinen Beitrag zur Hochzeitsliste von Éléonore & Hubert erfasst.',
+    yours:   'Dein Beitrag:',
+    bank:    'Bankverbindung für die Überweisung:',
+    lGift: 'Geschenk', lAmount: 'Betrag', lRef: 'Verwendungszweck', lDate: 'Datum',
+    lName: 'Empfänger', lIban: 'IBAN', lBic: 'BIC', lWero: 'Wero',
+    close:   function (r) {
+      return 'Bitte gib ' + r + ' als Verwendungszweck an: daran ordnen wir deinen Beitrag ' +
+             'der eingegangenen Zahlung zu.';
+    },
+    foot:    'Hochzeitsliste · eleonorehubert2027.netlify.app'
+  }
+};
+
+function sendGiftEmail(data, gift, amount, ref, cfg) {
+  const t = GIFT_EMAIL[(data.lang || 'en').toLowerCase()] || GIFT_EMAIL.en;
+  const tz = Session.getScriptTimeZone();
+  const pad = function (k, v) { return '  \u2022 ' + k + ' — ' + v; };
+
+  const lines = [
+    pad(t.lGift,   gift.nom),
+    pad(t.lAmount, amount + ' \u20ac'),
+    pad(t.lRef,    ref),
+    pad(t.lDate,   Utilities.formatDate(new Date(), tz, 'dd/MM/yyyy'))
+  ];
+
+  const bank = [pad(t.lName, cfg.beneficiaire || SENDER_NAME)];
+  if (cfg.iban) bank.push(pad(t.lIban, cfg.iban));
+  if (cfg.bic)  bank.push(pad(t.lBic,  cfg.bic));
+  if (cfg.wero) bank.push(pad(t.lWero, cfg.wero));
+  bank.push(pad(t.lRef, ref));
+
+  const body = t.hello(data.name) + '\n\n' + t.intro + '\n\n' +
+               t.yours + '\n' + lines.join('\n') + '\n\n' +
+               t.bank  + '\n' + bank.join('\n')  + '\n\n' +
+               t.close(ref) + '\n\n—\n' + t.foot;
+
+  const opts = { to: data.email, subject: t.subject, body: body, name: SENDER_NAME };
+  if (cfg.bcc) opts.bcc = cfg.bcc;     // the chase list
+  MailApp.sendEmail(opts);
 }
