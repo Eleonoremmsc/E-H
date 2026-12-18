@@ -71,6 +71,17 @@ const T = {
     gifts_title:         'Gift list',
     gifts_intro:         'Your presence is the whole of it, and nothing here is expected. If you would like to mark the day with something, these are our ideas — contributions towards them, with nothing to bring on the day.',
     gifts_filter_cat:    'Category',
+    gifts_filter_budget: 'Budget',
+    gifts_fam_maison:    'The house',
+    gifts_fam_table:     'The table',
+    gifts_fam_linge:     'Linen & comfort',
+    gifts_fam_cuisine:   'Kitchen & bar',
+    gifts_fam_experiences: 'Experiences',
+    gifts_fam_livres:    'Books & games',
+    gifts_b100:          'Up to 100 €',
+    gifts_b300:          '100 to 300 €',
+    gifts_b1000:         '300 to 1000 €',
+    gifts_bmax:          'Over 1000 €',
     gifts_loading:       'Loading the list…',
     gifts_failed:        'The list would not load just now. Please try again in a moment.',
     gifts_choose:        'Contribute to this',
@@ -371,6 +382,17 @@ const T = {
     gifts_title:         'Liste de mariage',
     gifts_intro:         "Votre prÃ©sence est l'essentiel, et rien ici n'est attendu. Si vous souhaitez marquer le jour par un geste, voici nos idÃ©es — il s'agit de participations, rien n'est Ã  apporter le jour J.",
     gifts_filter_cat:    'Catégorie',
+    gifts_filter_budget: 'Budget',
+    gifts_fam_maison:    'La maison',
+    gifts_fam_table:     'La table',
+    gifts_fam_linge:     'Linge & confort',
+    gifts_fam_cuisine:   'Cuisine & bar',
+    gifts_fam_experiences: 'Expériences',
+    gifts_fam_livres:    'Livres & jeux',
+    gifts_b100:          "Jusqu'à 100 €",
+    gifts_b300:          'De 100 à 300 €',
+    gifts_b1000:         'De 300 à 1000 €',
+    gifts_bmax:          'Plus de 1000 €',
     gifts_loading:       'Chargement de la liste…',
     gifts_failed:        "La liste n'a pas pu se charger. Merci de réessayer dans un instant.",
     gifts_choose:        'Participer',
@@ -671,6 +693,17 @@ const T = {
     gifts_title:         'Hochzeitsliste',
     gifts_intro:         'Eure Anwesenheit ist das Wichtigste, und nichts davon wird erwartet. Wer den Tag mit einer Kleinigkeit begleiten mÃ¶chte, findet hier unsere Ideen — es geht um BeitrÃ¤ge dazu, mitzubringen ist nichts.',
     gifts_filter_cat:    'Kategorie',
+    gifts_filter_budget: 'Budget',
+    gifts_fam_maison:    'Das Haus',
+    gifts_fam_table:     'Der Tisch',
+    gifts_fam_linge:     'Wäsche & Komfort',
+    gifts_fam_cuisine:   'Küche & Bar',
+    gifts_fam_experiences: 'Erlebnisse',
+    gifts_fam_livres:    'Bücher & Spiele',
+    gifts_b100:          'Bis 100 €',
+    gifts_b300:          '100 bis 300 €',
+    gifts_b1000:         '300 bis 1000 €',
+    gifts_bmax:          'Über 1000 €',
     gifts_loading:       'Die Liste wird geladen…',
     gifts_failed:        'Die Liste ließ sich gerade nicht laden. Bitte versucht es gleich noch einmal.',
     gifts_choose:        'Daran beteiligen',
@@ -1052,7 +1085,7 @@ function applyLang(l) {
   // The gift cards are built in JS, so walking [data-i18n] does not reach
   // them — and the amounts are formatted to the language too, so "1 200 €"
   // has to become "1,200 €" on the same switch.
-  if (giftData) { renderGifts(); if (giftChosen) renderGiftPay(); }
+  if (giftData) { buildGiftFilters(); renderGifts(); if (giftChosen) renderGiftPay(); }
   renderCountrySelect();
   document.querySelectorAll('#attendees-list .attendee-block').forEach(syncFridayLock);
 }
@@ -2412,7 +2445,8 @@ const GIFTS_PREVIEW = {
 };
 
 let giftData     = null;   // { paiement, cadeaux }
-let giftFilter   = 'all';
+let giftFamily   = 'all';
+let giftBudget   = 'all';
 let giftChosen   = null;   // the gift being contributed to
 let giftMethod   = 'virement';
 
@@ -2455,30 +2489,66 @@ function initGifts() {
   initGiftModal();
 }
 
+// Two filters, applied together. Budget is the one that actually matches
+// how somebody uses a list this long: the question is "what can I give for
+// about a hundred euros", not "show me the vases".
+const GIFT_BUDGETS = [
+  { key: 'all',  test: function () { return true; } },
+  { key: 'b100', test: function (p) { return p > 0 && p <= 100; } },
+  { key: 'b300', test: function (p) { return p > 100 && p <= 300; } },
+  { key: 'b1000', test: function (p) { return p > 300 && p <= 1000; } },
+  { key: 'bmax', test: function (p) { return p > 1000; } }
+];
+
 function buildGiftFilters() {
   const wrap = document.getElementById('gifts-filters');
   if (!wrap || !giftData) return;
-  const row = wrap.querySelector('.filter-row');
-  const cats = [];
+  wrap.innerHTML = '';
+
+  // Families present in the data, in the order they are first met, so the
+  // row never shows a family nothing is filed under.
+  const fams = [];
   giftData.cadeaux.forEach(g => {
-    if (g.categorie && cats.indexOf(g.categorie) === -1) cats.push(g.categorie);
+    if (g.famille && g.prix > 0 && fams.indexOf(g.famille) === -1) fams.push(g.famille);
   });
-  if (cats.length < 2) return;                 // one category is not a filter
-  cats.forEach(c => {
-    const b = document.createElement('button');
-    b.className = 'filter-pill';
-    b.dataset.giftFilter = c;
-    b.textContent = c;
-    row.appendChild(b);
-  });
-  wrap.hidden = false;
-  row.querySelectorAll('[data-gift-filter]').forEach(b => {
-    b.addEventListener('click', () => {
-      giftFilter = b.dataset.giftFilter;
-      row.querySelectorAll('[data-gift-filter]').forEach(o => o.classList.toggle('active', o === b));
-      renderGifts();
+
+  const row = function (labelKey, items, current, onPick) {
+    const r = document.createElement('div');
+    r.className = 'filter-row';
+    const lab = document.createElement('span');
+    lab.className = 'filter-label';
+    lab.dataset.i18n = labelKey;
+    lab.textContent = (giftsT()[labelKey] || '');
+    r.appendChild(lab);
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.className = 'filter-pill' + (it.key === current ? ' active' : '');
+      b.textContent = it.label;
+      b.addEventListener('click', () => {
+        onPick(it.key);
+        r.querySelectorAll('.filter-pill').forEach(o => o.classList.toggle('active', o === b));
+        renderGifts();
+      });
+      r.appendChild(b);
     });
-  });
+    wrap.appendChild(r);
+  };
+
+  if (fams.length > 1) {
+    row('gifts_filter_cat',
+        [{ key: 'all', label: giftsT().filter_all }].concat(fams.map(f => ({
+          key: f, label: giftsT()['gifts_fam_' + f] || f
+        }))),
+        giftFamily, k => { giftFamily = k; });
+  }
+  row('gifts_filter_budget',
+      GIFT_BUDGETS.map(b => ({
+        key: b.key,
+        label: b.key === 'all' ? giftsT().filter_all : giftsT()['gifts_' + b.key]
+      })),
+      giftBudget, k => { giftBudget = k; });
+
+  wrap.hidden = false;
 }
 
 function renderGifts() {
@@ -2489,8 +2559,14 @@ function renderGifts() {
   grid.innerHTML = '';
 
   giftData.cadeaux.forEach(g => {
+    // The free pot is never filtered out: it is an answer to "none of this
+    // suits me", so hiding it behind a filter defeats it.
     const free = g.statut === 'libre' || !Number(g.prix);
-    if (!free && giftFilter !== 'all' && g.categorie !== giftFilter) return;
+    if (!free) {
+      if (giftFamily !== 'all' && g.famille !== giftFamily) return;
+      const band = GIFT_BUDGETS.filter(b => b.key === giftBudget)[0];
+      if (band && !band.test(Number(g.prix) || 0)) return;
+    }
 
     const recu = Number(g.montant_recu) || 0;
     const prix = Number(g.prix) || 0;

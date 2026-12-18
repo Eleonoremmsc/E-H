@@ -3190,11 +3190,42 @@ const GIFT_COLS = {
   categorie:    ['catégorie', 'categorie', 'category'],
   prix:         ['prix (€)', 'prix', 'price', 'montant'],
   image_url:    ['image (url)', 'image_url', 'image', 'photo'],
-  marque:       ['marque', 'brand']
+  marque:       ['marque', 'brand'],
+  publier:      ['publier', 'publié', 'publie', 'publish', 'en ligne']
   // "Lien produit" is deliberately absent. It is the shopping reference and
   // must never reach the page: these are contributions, not purchases, and a
   // link to buy is how you end up with boxes to carry home.
 };
+
+// Twenty-three categories is too many to put in front of a guest, so they
+// are gathered into six families and the page filters on those. A category
+// that is not in this map becomes a family of its own rather than
+// disappearing — inventing a new category in the sheet must never silently
+// hide its gifts.
+const GIFT_FAMILIES = {
+  'mobilier': 'maison', 'luminaires': 'maison', 'décoration': 'maison',
+  'decoration': 'maison', 'objets de la maison': 'maison', 'maison': 'maison',
+  'extérieur': 'maison', 'exterieur': 'maison', 'vases': 'maison',
+
+  'argenterie': 'table', 'vaisselle du quotidien': 'table',
+  'vaisselle de fête': 'table', 'vaisselle de fete': 'table',
+  'couverts': 'table', 'verres': 'table', 'linge de table': 'table',
+  'bougeoirs & bougies': 'table',
+
+  'linge de maison': 'linge', 'coussins & plaids': 'linge',
+
+  'cuisine': 'cuisine', 'bar & champagne': 'cuisine',
+
+  'expériences': 'experiences', 'experiences': 'experiences',
+  'voyages': 'experiences', 'golf': 'experiences', 'ski': 'experiences',
+
+  'livres & jeux': 'livres'
+};
+
+function giftFamily(categorie) {
+  const k = (categorie || '').toString().trim().toLowerCase();
+  return GIFT_FAMILIES[k] || k;
+}
 
 function giftColumn(head, key) {
   const names = GIFT_COLS[key] || [];
@@ -3214,11 +3245,17 @@ function listGifts() {
   const totals = giftTotals();
 
   const cadeaux = [];
+  let held = 0;
   rows.slice(1).forEach(function (r) {
     const idc = col('id');
     const id = (idc === -1 ? '' : (r[idc] || '')).toString().trim();
     if (!id) return;
     const at = function (k) { const i = col(k); return i === -1 ? '' : (r[i] || ''); };
+    // Only ticked rows go on the website. The rest stay in the sheet as the
+    // planning list, which is most of what these 352 rows currently are.
+    // With no Publier column at all nothing is held back, so the list keeps
+    // working for a sheet that predates the column.
+    if (col('publier') !== -1 && !isTicked(at('publier'))) { held++; return; }
     const prix = Number(at('prix')) || 0;
     const recu = totals[id] || 0;
     cadeaux.push({
@@ -3226,6 +3263,7 @@ function listGifts() {
       nom:          at('nom').toString(),
       description:  at('description').toString(),
       categorie:    at('categorie').toString(),
+      famille:      giftFamily(at('categorie')),
       marque:       at('marque').toString(),
       prix:         prix,
       image_url:    at('image_url').toString(),
@@ -3233,6 +3271,8 @@ function listGifts() {
       statut:       prix === 0 ? 'libre' : (recu >= prix ? 'finance' : (recu > 0 ? 'partiel' : 'disponible'))
     });
   });
+
+  Logger.log(cadeaux.length + ' gift(s) published, ' + held + ' held back.');
 
   const cfg = giftConfig();
   return {
