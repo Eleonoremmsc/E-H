@@ -65,6 +65,46 @@ const T = {
     nav_accommodation:   'Accommodation',
     nav_activities:      'Activities',
     nav_dresscode:       'Dress Code',
+    nav_weekend:         'The weekend',
+    nav_staying:         'Coming & staying',
+    nav_gifts:           'Gift list',
+    gifts_title:         'Gift list',
+    gifts_intro:         'Your presence is the whole of it, and nothing here is expected. If you would like to mark the day with something, these are our ideas.',
+    gifts_filter_cat:    'Category',
+    gifts_loading:       'Loading the list…',
+    gifts_failed:        'The list would not load just now. Please try again in a moment.',
+    gifts_choose:        'Contribute to this',
+    gifts_free_btn:      'Give to the pot',
+    gifts_funded:        'Fully funded — thank you',
+    gifts_funded_btn:    'Already funded',
+    gifts_of:            '{a} of {b}',
+    gifts_free_total:    '{sum} given so far',
+    gifts_eyebrow:       'A gift',
+    gifts_step_amount:   'Your contribution',
+    gifts_amount_rest:   'The rest of it ({a})',
+    gifts_amount_free:   'Another amount',
+    gifts_amount_label:  'Amount',
+    gifts_step_you:      'You',
+    gifts_name:          'Your name',
+    gifts_email:         'Email',
+    gifts_message:       'A word for us',
+    gifts_step_pay:      'How to send it',
+    gifts_pay_transfer:  'Bank transfer',
+    gifts_pay_wero:      'Wero',
+    gifts_pay_paypal:    'PayPal',
+    gifts_pay_name:      'To',
+    gifts_pay_amount:    'Amount',
+    gifts_pay_ref:       'Reference',
+    gifts_pay_refnote:   'Please put {ref} in the reference field — it is how we will recognise your gift.',
+    gifts_declare_note:  'Once the transfer is on its way, let us know here so that we can take the gift off the list.',
+    gifts_declare:       'I have sent the payment',
+    gifts_declaring:     'One moment…',
+    gifts_thanks:        'Thank you.',
+    gifts_thanks_body:   'We have noted it under {ref}. You will have a word from us by email, and a longer one in person.',
+    gifts_err_amount:    'Please give an amount.',
+    gifts_err_name:      'Please tell us your name.',
+    gifts_err_email:     'Please check the email address.',
+    gifts_err_send:      'That did not go through. Please try again in a moment.',
     nav_map:             'Map',
     lang_icon_label:     'Change language',
     lang_modal_title:    'Choose your language',
@@ -325,6 +365,46 @@ const T = {
     nav_accommodation:   'Hébergement',
     nav_activities:      'Activités',
     nav_dresscode:       'Tenue',
+    nav_weekend:         'Le week-end',
+    nav_staying:         'Venir & loger',
+    nav_gifts:           'Liste de mariage',
+    gifts_title:         'Liste de mariage',
+    gifts_intro:         "Votre présence est l'essentiel, et rien ici n'est attendu. Si vous souhaitez marquer le jour par un geste, voici nos idées.",
+    gifts_filter_cat:    'Catégorie',
+    gifts_loading:       'Chargement de la liste…',
+    gifts_failed:        "La liste n'a pas pu se charger. Merci de réessayer dans un instant.",
+    gifts_choose:        'Participer',
+    gifts_free_btn:      'À la cagnotte',
+    gifts_funded:        'Entièrement offert — merci',
+    gifts_funded_btn:    'Déjà offert',
+    gifts_of:            '{a} sur {b}',
+    gifts_free_total:    '{sum} réunis à ce jour',
+    gifts_eyebrow:       'Un cadeau',
+    gifts_step_amount:   'Votre participation',
+    gifts_amount_rest:   'Le montant restant ({a})',
+    gifts_amount_free:   'Un autre montant',
+    gifts_amount_label:  'Montant',
+    gifts_step_you:      'Vous',
+    gifts_name:          'Votre nom',
+    gifts_email:         'Email',
+    gifts_message:       'Un mot pour nous',
+    gifts_step_pay:      "Comment l'envoyer",
+    gifts_pay_transfer:  'Virement',
+    gifts_pay_wero:      'Wero',
+    gifts_pay_paypal:    'PayPal',
+    gifts_pay_name:      'Bénéficiaire',
+    gifts_pay_amount:    'Montant',
+    gifts_pay_ref:       'Référence',
+    gifts_pay_refnote:   "Merci d'indiquer {ref} en référence du virement — c'est ce qui nous permet de reconnaître votre cadeau.",
+    gifts_declare_note:  'Une fois le virement effectué, dites-le nous ici afin que nous puissions retirer le cadeau de la liste.',
+    gifts_declare:       "J'ai effectué le paiement",
+    gifts_declaring:     'Un instant…',
+    gifts_thanks:        'Grand merci.',
+    gifts_thanks_body:   "Nous l'avons noté sous la référence {ref}. Vous recevrez un mot de notre part par email, et un plus long de vive voix.",
+    gifts_err_amount:    "Merci d'indiquer un montant.",
+    gifts_err_name:      'Merci de nous indiquer votre nom.',
+    gifts_err_email:     "Merci de vérifier l'adresse email.",
+    gifts_err_send:      "L'envoi n'a pas abouti. Merci de réessayer dans un instant.",
     nav_map:             'Carte',
     lang_icon_label:     'Changer de langue',
     lang_modal_title:    'Choisissez votre langue',
@@ -526,7 +606,7 @@ const T = {
     rsvp_err_required:   'Ce champ est obligatoire',
     rsvp_err_email:      'Veuillez entrer une adresse email valide',
     rsvp_err_attendance: 'Veuillez sélectionner une option de présence',
-    rsvp_thanks:         'Merci.',
+    rsvp_thanks:         'Grand merci.',
     rsvp_edit_again:     'Modifier ma réponse',
     rsvp_success_note:   'Une confirmation a été envoyée à votre adresse email.',
     rsvp_find_note:      "Pour commencer, essayons de vous retrouver dans notre liste d'invités.",
@@ -585,6 +665,46 @@ const T = {
     nav_accommodation:   'Unterkunft',
     nav_activities:      'Aktivitäten',
     nav_dresscode:       'Kleidung',
+    nav_weekend:         'Das Wochenende',
+    nav_staying:         'Anreise & Unterkunft',
+    nav_gifts:           'Hochzeitsliste',
+    gifts_title:         'Hochzeitsliste',
+    gifts_intro:         'Eure Anwesenheit ist das Wichtigste, und nichts davon wird erwartet. Wer den Tag mit einer Kleinigkeit begleiten möchte, findet hier unsere Ideen.',
+    gifts_filter_cat:    'Kategorie',
+    gifts_loading:       'Die Liste wird geladen…',
+    gifts_failed:        'Die Liste ließ sich gerade nicht laden. Bitte versucht es gleich noch einmal.',
+    gifts_choose:        'Daran beteiligen',
+    gifts_free_btn:      'Freier Beitrag',
+    gifts_funded:        'Vollständig erfüllt — danke',
+    gifts_funded_btn:    'Bereits erfüllt',
+    gifts_of:            '{a} von {b}',
+    gifts_free_total:    'Bisher {sum} zusammengekommen',
+    gifts_eyebrow:       'Ein Geschenk',
+    gifts_step_amount:   'Euer Beitrag',
+    gifts_amount_rest:   'Der Restbetrag ({a})',
+    gifts_amount_free:   'Ein anderer Betrag',
+    gifts_amount_label:  'Betrag',
+    gifts_step_you:      'Ihr',
+    gifts_name:          'Euer Name',
+    gifts_email:         'E-Mail',
+    gifts_message:       'Ein paar Worte für uns',
+    gifts_step_pay:      'Wie ihr es sendet',
+    gifts_pay_transfer:  'Überweisung',
+    gifts_pay_wero:      'Wero',
+    gifts_pay_paypal:    'PayPal',
+    gifts_pay_name:      'Empfänger',
+    gifts_pay_amount:    'Betrag',
+    gifts_pay_ref:       'Verwendungszweck',
+    gifts_pay_refnote:   'Bitte gebt {ref} als Verwendungszweck an — daran erkennen wir euer Geschenk.',
+    gifts_declare_note:  'Sobald die Überweisung unterwegs ist, sagt uns hier Bescheid, damit wir das Geschenk von der Liste nehmen können.',
+    gifts_declare:       'Ich habe die Zahlung ausgeführt',
+    gifts_declaring:     'Einen Moment…',
+    gifts_thanks:        'Vielen Dank.',
+    gifts_thanks_body:   'Wir haben es unter {ref} vermerkt. Ihr bekommt ein paar Worte von uns per E-Mail und längere persönlich.',
+    gifts_err_amount:    'Bitte gebt einen Betrag an.',
+    gifts_err_name:      'Bitte nennt uns euren Namen.',
+    gifts_err_email:     'Bitte prüft die E-Mail-Adresse.',
+    gifts_err_send:      'Das hat nicht geklappt. Bitte versucht es gleich noch einmal.',
     nav_map:             'Karte',
     lang_icon_label:     'Sprache ändern',
     lang_modal_title:    'Wählt eure Sprache',
@@ -897,6 +1017,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRecognition();
   initSongs();
   initFilters();
+  initGifts();
 });
 
 // ── Language ─────────────────────────────────────
@@ -928,6 +1049,10 @@ function applyLang(l) {
   renderBanner();
   renderSongStatus();
   renderSongs();
+  // The gift cards are built in JS, so walking [data-i18n] does not reach
+  // them — and the amounts are formatted to the language too, so "1 200 €"
+  // has to become "1,200 €" on the same switch.
+  if (giftData) { renderGifts(); if (giftChosen) renderGiftPay(); }
   renderCountrySelect();
   document.querySelectorAll('#attendees-list .attendee-block').forEach(syncFridayLock);
 }
@@ -1006,19 +1131,70 @@ function initNav() {
     });
   });
 
-  // Highlight active section
+  initNavGroups();
+
+  // Highlight the active section — and, for a section that only appears
+  // inside a group's menu, the group that holds it. Matching the href alone
+  // would leave the bar with nothing lit while reading Programme or Map.
+  const groups   = document.querySelectorAll('.nav-group');
+  const navSubs  = document.querySelectorAll('.nav-menu .nav-sub');
   const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        navLinks.forEach(a => {
-          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
-        });
-      }
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+      navSubs.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+      groups.forEach(g => {
+        const owns = (g.dataset.sections || '').split(/\s+/).indexOf(id) !== -1;
+        const btn  = g.querySelector('.nav-group-btn');
+        if (btn) btn.classList.toggle('active', owns);
+      });
     });
   }, { threshold: 0.35 });
 
   sections.forEach(s => io.observe(s));
+}
+
+// A group opens on click rather than hover: hover menus are awkward on a
+// laptop trackpad and impossible on a touchscreen that is still wide enough
+// to show the bar.
+function initNavGroups() {
+  const groups = Array.prototype.slice.call(document.querySelectorAll('.nav-group'));
+  if (!groups.length) return;
+
+  const closeAll = function (except) {
+    groups.forEach(function (g) {
+      if (g === except) return;
+      g.classList.remove('open');
+      const b = g.querySelector('.nav-group-btn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  groups.forEach(function (g) {
+    const btn = g.querySelector('.nav-group-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const willOpen = !g.classList.contains('open');
+      closeAll(g);
+      g.classList.toggle('open', willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+    // Picking a destination closes the menu behind you.
+    g.querySelectorAll('.nav-sub').forEach(function (a) {
+      a.addEventListener('click', function () { closeAll(null); });
+    });
+  });
+
+  document.addEventListener('click', function () { closeAll(null); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAll(null);
+  });
 }
 
 function handleScroll() {
@@ -2177,4 +2353,427 @@ function clearRecognition(userInitiated) {
     const input = document.getElementById('rsvp-find-input');
     if (input) input.focus();
   }
+}
+
+// ── Gift list ────────────────────────────────────
+// The list is data, not markup: everything below renders whatever the feed
+// returns, so adding a gift means adding a row to the sheet and nothing else.
+//
+// Two rules hold this together and both exist because the endpoint takes
+// unauthenticated posts (see CLAUDE.md §9):
+//
+//   1. The page never computes a total. "montant_recu" arrives already
+//      summed by the server from the contributions it has recorded. A total
+//      worked out here would be a total anyone could set.
+//   2. The page never sends a price. It sends a gift id and an amount; the
+//      server reads the price from the sheet itself.
+//
+// GIFTS_ENDPOINT is left empty until the sheet is live; getGifts() then
+// serves GIFTS_PREVIEW so the page can be designed and reviewed. Pointing it
+// at the real feed is the only change needed.
+const GIFTS_ENDPOINT  = '';
+const GIFTS_CACHE_KEY = 'weddingGiftsCache';
+const GIFTS_CACHE_MS  = 3 * 60 * 1000;
+
+// Stand-in data, shaped exactly like the sheet. Not real amounts.
+const GIFTS_PREVIEW = {
+  paiement: {
+    beneficiaire: 'Eléonore & Hubert',
+    iban:  'FR76 XXXX XXXX XXXX XXXX XXXX XXX',
+    bic:   'XXXXXXXX',
+    wero:  '+33 6 XX XX XX XX',
+    paypal: ''
+  },
+  cadeaux: [
+    { id:'G01', nom:'Une nuit à Crillon-le-Brave', description:'La chambre où tout a commencé, pour la première nuit de notre voyage.', categorie:'Voyage de noces', prix:320, montant_recu:320, image_url:'', statut:'finance' },
+    { id:'G02', nom:'Deux jours dans le Luberon', description:'Marcher d\u2019un village perché à l\u2019autre, sans programme.', categorie:'Voyage de noces', prix:450, montant_recu:180, image_url:'', statut:'partiel' },
+    { id:'G03', nom:'Un dîner chez un vigneron', description:'Une longue table, du Gigondas, et personne pour nous presser.', categorie:'Voyage de noces', prix:180, montant_recu:0, image_url:'', statut:'disponible' },
+    { id:'G04', nom:'La table de la cuisine', description:'En chêne, assez grande pour que tout le monde tienne autour.', categorie:'La maison', prix:900, montant_recu:265, image_url:'', statut:'partiel' },
+    { id:'G05', nom:'Une batterie de cuisine', description:'Celle qu\u2019on garde trente ans et qu\u2019on finit par léguer.', categorie:'La maison', prix:400, montant_recu:0, image_url:'', statut:'disponible' },
+    { id:'G06', nom:'Le service de verres', description:'Pour les soirs où l\u2019on reçoit, et ceux où l\u2019on ne reçoit personne.', categorie:'La maison', prix:160, montant_recu:160, image_url:'', statut:'finance' },
+    { id:'LIBRE', nom:'Cagnotte libre', description:'Si rien ne vous parle dans la liste, ceci rejoint le pot commun du voyage.', categorie:'', prix:0, montant_recu:540, image_url:'', statut:'libre' }
+  ]
+};
+
+let giftData     = null;   // { paiement, cadeaux }
+let giftFilter   = 'all';
+let giftChosen   = null;   // the gift being contributed to
+let giftMethod   = 'virement';
+
+function giftsT() { return T[lang] || T.en; }
+
+function money(n) {
+  // No decimals: every amount on the list is a round number of euros, and
+  // "320,00 €" reads like an invoice rather than a present.
+  return Math.round(Number(n) || 0).toLocaleString(
+    lang === 'en' ? 'en-GB' : lang === 'de' ? 'de-DE' : 'fr-FR') + ' €';
+}
+
+function getGifts() {
+  const cached = ssGet(GIFTS_CACHE_KEY);
+  if (cached) {
+    try {
+      const o = JSON.parse(cached);
+      if (o && o.at && Date.now() - o.at < GIFTS_CACHE_MS) return Promise.resolve(o.data);
+    } catch (e) { /* a bad cache is just a cache miss */ }
+  }
+  if (!GIFTS_ENDPOINT) return Promise.resolve(GIFTS_PREVIEW);
+  return fetch(GIFTS_ENDPOINT, { method: 'POST', body: JSON.stringify({ action: 'listGifts' }) })
+    .then(r => r.json())
+    .then(data => {
+      if (!data || !data.cadeaux) throw new Error('bad feed');
+      ssSet(GIFTS_CACHE_KEY, JSON.stringify({ at: Date.now(), data: data }));
+      return data;
+    });
+}
+
+function initGifts() {
+  const grid = document.getElementById('gifts-grid');
+  if (!grid) return;
+  getGifts()
+    .then(data => { giftData = data; buildGiftFilters(); renderGifts(); })
+    .catch(() => {
+      const s = document.getElementById('gifts-status');
+      if (s) { s.hidden = false; s.textContent = giftsT().gifts_failed; }
+    });
+  initGiftModal();
+}
+
+function buildGiftFilters() {
+  const wrap = document.getElementById('gifts-filters');
+  if (!wrap || !giftData) return;
+  const row = wrap.querySelector('.filter-row');
+  const cats = [];
+  giftData.cadeaux.forEach(g => {
+    if (g.categorie && cats.indexOf(g.categorie) === -1) cats.push(g.categorie);
+  });
+  if (cats.length < 2) return;                 // one category is not a filter
+  cats.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'filter-pill';
+    b.dataset.giftFilter = c;
+    b.textContent = c;
+    row.appendChild(b);
+  });
+  wrap.hidden = false;
+  row.querySelectorAll('[data-gift-filter]').forEach(b => {
+    b.addEventListener('click', () => {
+      giftFilter = b.dataset.giftFilter;
+      row.querySelectorAll('[data-gift-filter]').forEach(o => o.classList.toggle('active', o === b));
+      renderGifts();
+    });
+  });
+}
+
+function renderGifts() {
+  const grid = document.getElementById('gifts-grid');
+  const status = document.getElementById('gifts-status');
+  if (!grid || !giftData) return;
+  if (status) status.hidden = true;
+  grid.innerHTML = '';
+
+  giftData.cadeaux.forEach(g => {
+    const free = g.statut === 'libre' || !Number(g.prix);
+    if (!free && giftFilter !== 'all' && g.categorie !== giftFilter) return;
+
+    const recu = Number(g.montant_recu) || 0;
+    const prix = Number(g.prix) || 0;
+    const pct  = prix ? Math.min(100, Math.round((recu / prix) * 100)) : 0;
+    const done = !free && prix > 0 && recu >= prix;
+
+    const card = document.createElement('article');
+    card.className = 'gift-card' + (free ? ' gift-card-free' : '') + (done ? ' gift-card-done' : '');
+
+    if (!free) {
+      const fig = document.createElement('div');
+      fig.className = 'gift-figure';
+      if (g.image_url) {
+        const img = document.createElement('img');
+        img.src = g.image_url; img.alt = ''; img.loading = 'lazy';
+        fig.appendChild(img);
+      } else {
+        fig.classList.add('gift-figure-empty');
+      }
+      card.appendChild(fig);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'gift-body';
+
+    const h = document.createElement('h3');
+    h.className = 'gift-name';
+    h.textContent = g.nom;
+    body.appendChild(h);
+
+    if (g.description) {
+      const p = document.createElement('p');
+      p.className = 'gift-desc';
+      p.textContent = g.description;
+      body.appendChild(p);
+    }
+
+    if (free) {
+      const note = document.createElement('p');
+      note.className = 'gift-free-total';
+      note.textContent = giftsT().gifts_free_total.replace('{sum}', money(recu));
+      body.appendChild(note);
+    } else {
+      const bar = document.createElement('div');
+      bar.className = 'gift-bar';
+      const fill = document.createElement('span');
+      fill.className = 'gift-bar-fill';
+      fill.style.width = pct + '%';
+      bar.appendChild(fill);
+      body.appendChild(bar);
+
+      const fig = document.createElement('p');
+      fig.className = 'gift-figures';
+      fig.textContent = done
+        ? giftsT().gifts_funded
+        : giftsT().gifts_of.replace('{a}', money(recu)).replace('{b}', money(prix));
+      body.appendChild(fig);
+    }
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-add gift-choose';
+    btn.textContent = done ? giftsT().gifts_funded_btn
+                           : free ? giftsT().gifts_free_btn : giftsT().gifts_choose;
+    btn.disabled = done;
+    btn.addEventListener('click', () => openGiftModal(g));
+    body.appendChild(btn);
+
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+}
+
+// ── Contributing to a gift ───────────────────────
+function initGiftModal() {
+  const overlay = document.getElementById('gift-overlay');
+  if (!overlay) return;
+  const close = document.getElementById('gift-close');
+  if (close) close.addEventListener('click', closeGiftModal);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeGiftModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeGiftModal();
+  });
+  const declare = document.getElementById('gift-declare-btn');
+  if (declare) declare.addEventListener('click', declareContribution);
+}
+
+function openGiftModal(gift) {
+  giftChosen = gift;
+  giftMethod = 'virement';
+  const overlay = document.getElementById('gift-overlay');
+  if (!overlay) return;
+
+  document.getElementById('gift-form-view').style.display = '';
+  document.getElementById('gift-success-view').style.display = 'none';
+  const err = document.getElementById('gift-error');
+  if (err) { err.hidden = true; err.textContent = ''; }
+
+  const free = gift.statut === 'libre' || !Number(gift.prix);
+  const prix = Number(gift.prix) || 0;
+  const recu = Number(gift.montant_recu) || 0;
+  const left = Math.max(0, prix - recu);
+
+  const chosen = document.getElementById('gift-chosen');
+  chosen.innerHTML = '';
+  const n = document.createElement('div');
+  n.className = 'gift-chosen-name';
+  n.textContent = gift.nom;
+  chosen.appendChild(n);
+  if (!free) {
+    const s = document.createElement('div');
+    s.className = 'gift-chosen-sum';
+    s.textContent = giftsT().gifts_of.replace('{a}', money(recu)).replace('{b}', money(prix));
+    chosen.appendChild(s);
+  }
+
+  // Full remaining amount, or any amount. A gift already part-funded offers
+  // what is left rather than its price, so two people cannot overshoot it.
+  const choice = document.getElementById('gift-amount-choice');
+  choice.innerHTML = '';
+  const amountInput = document.getElementById('gift-amount');
+  const freeWrap = document.getElementById('gift-free-wrap');
+
+  if (!free && left > 0) {
+    const opts = [
+      { key: 'rest', label: giftsT().gifts_amount_rest.replace('{a}', money(left)), value: left },
+      { key: 'free', label: giftsT().gifts_amount_free, value: null }
+    ];
+    opts.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'gift-amount-opt' + (i === 0 ? ' active' : '');
+      b.textContent = o.label;
+      b.addEventListener('click', () => {
+        choice.querySelectorAll('.gift-amount-opt').forEach(x => x.classList.toggle('active', x === b));
+        if (o.value == null) { freeWrap.hidden = false; amountInput.value = ''; amountInput.focus(); }
+        else { freeWrap.hidden = true; amountInput.value = o.value; }
+        renderGiftPay();
+      });
+      choice.appendChild(b);
+    });
+    amountInput.value = left;
+    amountInput.max = left;
+    freeWrap.hidden = true;
+  } else {
+    amountInput.value = '';
+    amountInput.removeAttribute('max');
+    freeWrap.hidden = false;
+  }
+  amountInput.oninput = renderGiftPay;
+
+  renderGiftMethods();
+  renderGiftPay();
+
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  const card = overlay.querySelector('.modal-card');
+  if (card) card.scrollTop = 0;
+}
+
+function closeGiftModal() {
+  const overlay = document.getElementById('gift-overlay');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+// Wero is offered because most French banks carry it and it settles as an
+// instant transfer, which suits guests in France and Martinique. It is shown
+// alongside the IBAN rather than instead of it: it is no use at all to the
+// guests in the United States and Britain.
+function renderGiftMethods() {
+  const wrap = document.getElementById('gift-methods');
+  const pay  = (giftData && giftData.paiement) || {};
+  const methods = [{ key: 'virement', label: giftsT().gifts_pay_transfer }];
+  if (pay.wero)   methods.push({ key: 'wero',   label: giftsT().gifts_pay_wero });
+  if (pay.paypal) methods.push({ key: 'paypal', label: giftsT().gifts_pay_paypal });
+
+  wrap.innerHTML = '';
+  if (methods.length < 2) { wrap.hidden = true; giftMethod = methods[0].key; return; }
+  wrap.hidden = false;
+  methods.forEach(m => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gift-method' + (m.key === giftMethod ? ' active' : '');
+    b.textContent = m.label;
+    b.addEventListener('click', () => {
+      giftMethod = m.key;
+      wrap.querySelectorAll('.gift-method').forEach(x => x.classList.toggle('active', x === b));
+      renderGiftPay();
+    });
+    wrap.appendChild(b);
+  });
+}
+
+function giftReference() {
+  // Shown so the guest can put it in the transfer. The server mints the real
+  // one when the contribution is recorded; this is the same shape so the two
+  // can be reconciled even if the guest pays before pressing the button.
+  if (!giftChosen) return '';
+  if (!giftChosen._ref) {
+    const n = Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+    giftChosen._ref = 'EH-' + n;
+  }
+  return giftChosen._ref;
+}
+
+function renderGiftPay() {
+  const panel = document.getElementById('gift-pay-panel');
+  const pay   = (giftData && giftData.paiement) || {};
+  if (!panel) return;
+  const amount = Number(document.getElementById('gift-amount').value) || 0;
+  const ref    = giftReference();
+  panel.innerHTML = '';
+
+  const rows = [];
+  if (giftMethod === 'virement') {
+    rows.push([giftsT().gifts_pay_name, pay.beneficiaire || '']);
+    rows.push(['IBAN', pay.iban || '']);
+    if (pay.bic) rows.push(['BIC', pay.bic]);
+  } else if (giftMethod === 'wero') {
+    rows.push([giftsT().gifts_pay_name, pay.beneficiaire || '']);
+    rows.push(['Wero', pay.wero || '']);
+  } else {
+    rows.push(['PayPal', pay.paypal || '']);
+  }
+  if (amount > 0) rows.push([giftsT().gifts_pay_amount, money(amount)]);
+  rows.push([giftsT().gifts_pay_ref, ref]);
+
+  rows.forEach(([k, v]) => {
+    const r = document.createElement('div');
+    r.className = 'gift-pay-row';
+    const a = document.createElement('span'); a.className = 'gift-pay-key';  a.textContent = k;
+    const c = document.createElement('span'); c.className = 'gift-pay-val';  c.textContent = v;
+    r.appendChild(a); r.appendChild(c);
+    panel.appendChild(r);
+  });
+
+  const note = document.createElement('p');
+  note.className = 'gift-pay-note';
+  note.textContent = giftsT().gifts_pay_refnote.replace('{ref}', ref);
+  panel.appendChild(note);
+}
+
+function declareContribution() {
+  const err = document.getElementById('gift-error');
+  const show = msg => { err.hidden = false; err.textContent = msg; };
+  const amount = Number(document.getElementById('gift-amount').value) || 0;
+  const name   = document.getElementById('gift-name').value.trim();
+  const email  = document.getElementById('gift-email').value.trim();
+  const msgTxt = document.getElementById('gift-message').value.trim();
+
+  if (amount <= 0)                 return show(giftsT().gifts_err_amount);
+  if (!name)                       return show(giftsT().gifts_err_name);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return show(giftsT().gifts_err_email);
+  err.hidden = true;
+
+  const btn = document.getElementById('gift-declare-btn');
+  btn.disabled = true;
+  btn.textContent = giftsT().gifts_declaring;
+
+  // The price is deliberately not sent: the server reads it from the sheet.
+  const payload = {
+    action: 'addContribution',
+    giftId: giftChosen.id,
+    amount: amount,
+    reference: giftReference(),
+    method: giftMethod,
+    name: name, email: email, message: msgTxt,
+    household: lsGet('weddingHouseholdToken') || '',
+    lang: lang
+  };
+
+  const done = ref => {
+    ssSet(GIFTS_CACHE_KEY, '');                 // the list has moved on
+    giftChosen.montant_recu = (Number(giftChosen.montant_recu) || 0) + amount;
+    renderGifts();
+    document.getElementById('gift-form-view').style.display = 'none';
+    const ok = document.getElementById('gift-success-view');
+    ok.style.display = '';
+    document.getElementById('gift-success-message').textContent =
+      giftsT().gifts_thanks_body.replace('{ref}', ref);
+    btn.disabled = false;
+    btn.textContent = giftsT().gifts_declare;
+  };
+
+  if (!GIFTS_ENDPOINT) { done(payload.reference); return; }
+
+  fetch(GIFTS_ENDPOINT, { method: 'POST', body: JSON.stringify(payload) })
+    .then(r => r.json())
+    .then(res => {
+      if (res && res.error) throw new Error(res.error);
+      done((res && res.reference) || payload.reference);
+    })
+    .catch(() => {
+      btn.disabled = false;
+      btn.textContent = giftsT().gifts_declare;
+      show(giftsT().gifts_err_send);
+    });
 }
