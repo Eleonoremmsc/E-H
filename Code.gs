@@ -3098,6 +3098,11 @@ function runRsvpContactImport(apply) {
 //     "Annoncé"; money is confirmed by you, against your statement.
 // ══════════════════════════════════════════════════
 
+// The gift list is its own spreadsheet, not a tab of the wedding one.
+// Contributions and Config live in it too, so the whole list is one file you
+// can open, sort and edit without the RSVP data in the way.
+const GIFTS_SHEET_ID = '1qBz4I3SWY2aWxj9_hPsNwqemiCFA6OQ2itip8OFu_M4';
+
 const GIFTS_NAME   = 'Cadeaux';
 const CONTRIB_NAME = 'Contributions';
 const CONFIG_NAME  = 'Config';
@@ -3108,7 +3113,7 @@ const CONTRIB_HEADERS = ['Référence', 'Reçu le', 'Cadeau', 'Montant', 'Statut
                          'Nom', 'Email', 'Message', 'Moyen', 'Household', 'Note'];
 
 function setupGiftList() {
-  const ss = SpreadsheetApp.openById(SHEET_ID);
+  const ss = SpreadsheetApp.openById(GIFTS_SHEET_ID);
 
   let g = ss.getSheetByName(GIFTS_NAME);
   if (!g) {
@@ -3145,7 +3150,7 @@ function setupGiftList() {
 }
 
 function giftConfig() {
-  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(CONFIG_NAME);
+  const sh = SpreadsheetApp.openById(GIFTS_SHEET_ID).getSheetByName(CONFIG_NAME);
   const out = {};
   if (!sh) return out;
   sh.getDataRange().getValues().slice(1).forEach(function (r) {
@@ -3175,27 +3180,55 @@ function giftTotals() {
   return out;
 }
 
+// Column names, as the sheet may reasonably spell them. Each entry is tried
+// in order; the first that matches a header wins. Add a spelling here rather
+// than renaming a column, which is the same rule the card list follows.
+const GIFT_COLS = {
+  id:           ['id', 'réf', 'ref'],
+  nom:          ['cadeau', 'nom', 'gift', 'name'],
+  description:  ['description', 'détail', 'detail'],
+  categorie:    ['catégorie', 'categorie', 'category'],
+  prix:         ['prix (€)', 'prix', 'price', 'montant'],
+  image_url:    ['image (url)', 'image_url', 'image', 'photo'],
+  marque:       ['marque', 'brand']
+  // "Lien produit" is deliberately absent. It is the shopping reference and
+  // must never reach the page: these are contributions, not purchases, and a
+  // link to buy is how you end up with boxes to carry home.
+};
+
+function giftColumn(head, key) {
+  const names = GIFT_COLS[key] || [];
+  for (let i = 0; i < names.length; i++) {
+    const at = head.indexOf(names[i]);
+    if (at !== -1) return at;
+  }
+  return -1;
+}
+
 function listGifts() {
-  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(GIFTS_NAME);
-  if (!sh) return { error: 'No "' + GIFTS_NAME + '" tab. Run setupGiftList() first.' };
+  const sh = SpreadsheetApp.openById(GIFTS_SHEET_ID).getSheets()[0];
+  if (!sh) return { error: 'No gift tab found in the gift spreadsheet.' };
   const rows = sh.getDataRange().getValues();
   const head = rows[0].map(function (h) { return (h || '').toString().trim().toLowerCase(); });
-  const col  = function (n) { return head.indexOf(n); };
+  const col  = function (n) { return giftColumn(head, n); };
   const totals = giftTotals();
 
   const cadeaux = [];
   rows.slice(1).forEach(function (r) {
-    const id = (r[col('id')] || '').toString().trim();
+    const idc = col('id');
+    const id = (idc === -1 ? '' : (r[idc] || '')).toString().trim();
     if (!id) return;
-    const prix = Number(r[col('prix')]) || 0;
+    const at = function (k) { const i = col(k); return i === -1 ? '' : (r[i] || ''); };
+    const prix = Number(at('prix')) || 0;
     const recu = totals[id] || 0;
     cadeaux.push({
       id: id,
-      nom:          (r[col('nom')] || '').toString(),
-      description:  (r[col('description')] || '').toString(),
-      categorie:    (r[col('categorie')] || '').toString(),
+      nom:          at('nom').toString(),
+      description:  at('description').toString(),
+      categorie:    at('categorie').toString(),
+      marque:       at('marque').toString(),
       prix:         prix,
-      image_url:    (r[col('image_url')] || '').toString(),
+      image_url:    at('image_url').toString(),
       montant_recu: recu,
       statut:       prix === 0 ? 'libre' : (recu >= prix ? 'finance' : (recu > 0 ? 'partiel' : 'disponible'))
     });
@@ -3228,18 +3261,20 @@ function addContribution(data) {
   if (!name)                  return { error: 'No name' };
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: 'Bad email' };
 
-  const ss = SpreadsheetApp.openById(SHEET_ID);
-  const gs = ss.getSheetByName(GIFTS_NAME);
+  const ss = SpreadsheetApp.openById(GIFTS_SHEET_ID);
+  const gs = ss.getSheets()[0];
   if (!gs) return { error: 'No gift list' };
 
-  // The gift is looked up here, and its name and price come from the sheet.
+  // The gift is looked up here, and its name and price come from the sheet —
+  // never from the request, which anyone can write.
   const rows = gs.getDataRange().getValues();
   const head = rows[0].map(function (h) { return (h || '').toString().trim().toLowerCase(); });
+  const gc = function (k) { return giftColumn(head, k); };
   let gift = null;
   rows.slice(1).forEach(function (r) {
-    if ((r[head.indexOf('id')] || '').toString().trim() === giftId) {
-      gift = { nom: (r[head.indexOf('nom')] || '').toString(),
-               prix: Number(r[head.indexOf('prix')]) || 0 };
+    if ((gc('id') === -1 ? '' : (r[gc('id')] || '')).toString().trim() === giftId) {
+      gift = { nom: (gc('nom') === -1 ? '' : (r[gc('nom')] || '')).toString(),
+               prix: Number(gc('prix') === -1 ? 0 : r[gc('prix')]) || 0 };
     }
   });
   if (!gift) return { error: 'Unknown gift' };
