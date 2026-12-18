@@ -42,14 +42,39 @@
   <nav id="navbar">
     <div class="nav-inner">
       <div class="nav-logo">É &amp; H</div>
+      <!-- Five top-level items where seven flat tabs used to sit at 0px spare.
+           A group carries data-sections: initNav() highlights the group when
+           any of those sections is in view, because the old rule — match the
+           href against the section id — cannot see a section that is only
+           named inside a menu. -->
       <div class="nav-links">
         <a href="#welcome" class="nav-link" data-i18n="nav_welcome">Welcome</a>
+
+        <div class="nav-group" data-sections="programme dresscode">
+          <button type="button" class="nav-link nav-group-btn" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_weekend">The weekend</span>
+            <svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-menu">
+            <a href="#programme" class="nav-sub" data-i18n="nav_programme">Programme</a>
+            <a href="#dresscode" class="nav-sub" data-i18n="nav_dresscode">Dress Code</a>
+          </div>
+        </div>
+
+        <div class="nav-group" data-sections="map accommodation activities">
+          <button type="button" class="nav-link nav-group-btn" aria-expanded="false" aria-haspopup="true">
+            <span data-i18n="nav_staying">Coming &amp; staying</span>
+            <svg class="nav-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="nav-menu">
+            <a href="#map" class="nav-sub" data-i18n="nav_map">Map</a>
+            <a href="#accommodation" class="nav-sub" data-i18n="nav_accommodation">Accommodation</a>
+            <a href="#activities" class="nav-sub" data-i18n="nav_activities">Activities</a>
+          </div>
+        </div>
+
         <a href="#before" class="nav-link" data-i18n="nav_before">Before the day</a>
-        <a href="#programme" class="nav-link" data-i18n="nav_programme">Programme</a>
-        <a href="#map" class="nav-link" data-i18n="nav_map">Map</a>
-        <a href="#accommodation" class="nav-link" data-i18n="nav_accommodation">Accommodation</a>
-        <a href="#activities" class="nav-link" data-i18n="nav_activities">Activities</a>
-        <a href="#dresscode" class="nav-link" data-i18n="nav_dresscode">Dress Code</a>
+        <a href="#gifts" class="nav-link" data-i18n="nav_gifts">Gift list</a>
       </div>
       <div class="nav-right">
         <div class="lang-switcher">
@@ -71,14 +96,19 @@
         </button>
       </div>
     </div>
+    <!-- The same five groups, but opened out: a phone menu scrolls, so there
+         is nothing to collapse and a dropdown would only add a tap. -->
     <div class="nav-mobile" id="mobile-menu">
       <a href="#welcome" class="nav-link" data-i18n="nav_welcome">Welcome</a>
+      <span class="nav-mobile-group" data-i18n="nav_weekend">The weekend</span>
+      <a href="#programme" class="nav-link nav-link-sub" data-i18n="nav_programme">Programme</a>
+      <a href="#dresscode" class="nav-link nav-link-sub" data-i18n="nav_dresscode">Dress Code</a>
+      <span class="nav-mobile-group" data-i18n="nav_staying">Coming &amp; staying</span>
+      <a href="#map" class="nav-link nav-link-sub" data-i18n="nav_map">Map</a>
+      <a href="#accommodation" class="nav-link nav-link-sub" data-i18n="nav_accommodation">Accommodation</a>
+      <a href="#activities" class="nav-link nav-link-sub" data-i18n="nav_activities">Activities</a>
       <a href="#before" class="nav-link" data-i18n="nav_before">Before the day</a>
-      <a href="#programme" class="nav-link" data-i18n="nav_programme">Programme</a>
-      <a href="#map" class="nav-link" data-i18n="nav_map">Map</a>
-      <a href="#accommodation" class="nav-link" data-i18n="nav_accommodation">Accommodation</a>
-      <a href="#activities" class="nav-link" data-i18n="nav_activities">Activities</a>
-      <a href="#dresscode" class="nav-link" data-i18n="nav_dresscode">Dress Code</a>
+      <a href="#gifts" class="nav-link" data-i18n="nav_gifts">Gift list</a>
       <div class="mobile-lang">
         <button class="lang-btn" data-lang="en">English</button>
         <span class="lang-sep">·</span>
@@ -265,8 +295,18 @@
           </div>
           <h4 class="travel-option-label" data-i18n="map_option1_label">Option 1</h4>
           <ol class="travel-steps">
-            <li data-i18n="map_option1_step1">Land in Paris at Charles de Gaulle Airport (CDG).</li>
-            <li data-i18n="map_option1_step2">Take a direct TGV train from the airport to Avignon TGV.</li>
+            <li data-i18n="map_option1_step1">Land in Paris — Charles de Gaulle (CDG) or Orly (ORY).</li>
+            <!-- The two airports are branches of one step, not steps of their
+                 own: numbering them would read as "do both". data-i18n sits on
+                 the span, never on this li, because applyLang() assigns
+                 textContent and would wipe the nested list. -->
+            <li>
+              <span data-i18n="map_option1_step2">Take the TGV to Avignon TGV.</span>
+              <ul class="travel-substeps">
+                <li data-i18n="map_option1_cdg">From CDG, trains leave direct from the airport.</li>
+                <li data-i18n="map_option1_orly">From Orly, Métro 14 runs to Gare de Lyon in about 25 minutes with no change, and TGVs leave from there (2h40).</li>
+              </ul>
+            </li>
             <li data-i18n="map_option1_step3">Book a car at Avignon TGV (Sixt, Avis, Europcar — plenty of choice). It's the best way to explore the region.</li>
             <li data-i18n="map_option1_step4">Crillon-le-Brave is a 40-minute drive from Avignon TGV.</li>
           </ol>
@@ -848,6 +888,32 @@
     </div>
   </section>
 
+  <!-- GIFT LIST
+       The cards are rendered by renderGifts() from whatever getGifts()
+       returns, so the markup here is only the shell. Amounts are never
+       computed in the page: the endpoint sends montant_recu already summed,
+       because anyone can post to it and a total worked out in the browser
+       would be a total anyone could set. -->
+  <section id="gifts" class="section-content section-alt">
+    <div class="content-inner">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="gifts_title">Gift list</h2>
+        <div class="section-rule"></div>
+        <p class="section-intro" data-i18n="gifts_intro">Your presence is the whole of it, and nothing here is expected. If you would like to mark the day with something, this is where we have put our ideas.</p>
+      </div>
+
+      <div class="accom-filters gifts-filters" id="gifts-filters" hidden>
+        <div class="filter-row">
+          <span class="filter-label" data-i18n="gifts_filter_cat">Category</span>
+          <button class="filter-pill active" data-gift-filter="all" data-i18n="filter_all">All</button>
+        </div>
+      </div>
+
+      <p class="gifts-status" id="gifts-status" data-i18n="gifts_loading">Loading the list…</p>
+      <div class="gifts-grid" id="gifts-grid"></div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-inner">
@@ -900,6 +966,80 @@
   </div>
 </div>
 
+<!-- GIFT CONTRIBUTION MODAL
+     No card details are asked for anywhere and none pass through this site:
+     the guest is shown where to send a transfer and tells us afterwards. The
+     reference is the part that matters — it is the only thing that lets a
+     line on a bank statement be matched back to a gift. -->
+<div id="gift-overlay" class="modal-overlay" aria-hidden="true">
+  <div class="modal-card gift-modal" role="dialog" aria-modal="true" aria-labelledby="gift-heading">
+    <button class="modal-close" id="gift-close" aria-label="Close">&#215;</button>
+
+    <div id="gift-form-view">
+      <div class="modal-eyebrow" data-i18n="gifts_eyebrow">A gift</div>
+      <div class="modal-script" id="gift-heading">Eléonore &amp; Hubert</div>
+
+      <div class="gift-chosen" id="gift-chosen"></div>
+
+      <!-- 01 amount -->
+      <div class="rsvp-sub-header">
+        <span class="rsvp-sub-num">01</span>
+        <span class="rsvp-sub-title" data-i18n="gifts_step_amount">Your contribution</span>
+      </div>
+      <div class="gift-amount-choice" id="gift-amount-choice"></div>
+      <div class="form-group gift-free-wrap" id="gift-free-wrap">
+        <label class="form-label" for="gift-amount"><span data-i18n="gifts_amount_label">Amount</span></label>
+        <div class="gift-amount-field">
+          <input type="number" id="gift-amount" class="form-input" min="1" step="1" inputmode="numeric">
+          <span class="gift-currency">€</span>
+        </div>
+      </div>
+
+      <div class="rsvp-divider"></div>
+
+      <!-- 02 who -->
+      <div class="rsvp-sub-header">
+        <span class="rsvp-sub-num">02</span>
+        <span class="rsvp-sub-title" data-i18n="gifts_step_you">You</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="gift-name"><span data-i18n="gifts_name">Your name</span></label>
+        <input type="text" id="gift-name" class="form-input" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="gift-email"><span data-i18n="gifts_email">Email</span></label>
+        <input type="email" id="gift-email" class="form-input" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="gift-message"><span data-i18n="gifts_message">A word for us</span></label>
+        <textarea id="gift-message" class="form-input form-textarea" rows="3"></textarea>
+      </div>
+
+      <div class="rsvp-divider"></div>
+
+      <!-- 03 how -->
+      <div class="rsvp-sub-header">
+        <span class="rsvp-sub-num">03</span>
+        <span class="rsvp-sub-title" data-i18n="gifts_step_pay">How to send it</span>
+      </div>
+      <div class="gift-methods" id="gift-methods"></div>
+      <div class="gift-pay-panel" id="gift-pay-panel"></div>
+
+      <div class="rsvp-divider"></div>
+
+      <p class="gift-declare-note" data-i18n="gifts_declare_note">Once the transfer is on its way, let us know here so that we can take the gift off the list.</p>
+      <button type="button" class="btn btn-primary btn-full" id="gift-declare-btn" data-i18n="gifts_declare">I have sent the payment</button>
+      <p class="gift-error" id="gift-error" hidden></p>
+    </div>
+
+    <div id="gift-success-view" style="display:none;">
+      <div class="success-mark">✓</div>
+      <div class="success-script" data-i18n="gifts_thanks">Thank you.</div>
+      <p class="success-message" id="gift-success-message"></p>
+    </div>
+  </div>
+</div>
+
 <!-- RSVP MODAL -->
 <div id="rsvp-overlay" class="modal-overlay" aria-hidden="true">
   <div class="modal-card rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-heading">
@@ -939,6 +1079,12 @@
           <div class="form-error" id="err-email"></div>
         </div>
 
+        <!-- Optional: the only way we can reach somebody on the day itself. -->
+        <div class="form-group">
+          <label class="form-label" for="f-phone"><span data-i18n="rsvp_phone">Phone number</span></label>
+          <input type="tel" id="f-phone" name="phone" class="form-input" autocomplete="tel">
+        </div>
+
         <div class="form-row">
           <div class="form-group">
             <label class="form-label" for="f-firstname"><span data-i18n="rsvp_firstname">First name</span> <span class="req">*</span></label>
@@ -975,11 +1121,15 @@
           <span class="rsvp-sub-title" data-i18n="rsvp_guests_label">Guests</span>
         </div>
 
-        <p class="rsvp-guests-note" data-i18n="rsvp_guests_note">Please fill in the details for all guests invited with you, so we can send each person their invitation.</p>
+        <!-- "invited alongside you" is doing real work here: it is the only
+             thing telling a guest that this is not a place to add a plus-one
+             who was not invited. It is said once in the note and once on the
+             button, politely, rather than as a rule. -->
+        <p class="rsvp-guests-note" data-i18n="rsvp_guests_note">This is for the people invited alongside you — please add each of them, so that we can write to everyone by name.</p>
 
         <div id="attendees-list"></div>
         <button type="button" id="add-attendee-btn" class="btn-add">
-          <span data-i18n="rsvp_add">+ Add the response for another guest in your household</span>
+          <span data-i18n="rsvp_add">+ Add someone invited with you</span>
         </button>
 
         <div class="rsvp-divider"></div>
