@@ -2419,7 +2419,7 @@ const IS_STAGING = location.protocol === 'file:' ||
 // GIFTS_PREVIEW so the page still renders. Paste the Web App URL here —
 // the same one as RSVP_ENDPOINT if Code.gs is deployed once for both.
 const GIFTS_ENDPOINT_LIVE = '';
-const GIFTS_ENDPOINT_TEST = '';
+const GIFTS_ENDPOINT_TEST = 'https://script.google.com/macros/s/AKfycbzLeTAK0kJt4uMAlmQR9BmiIXUHCYcLdFuK06XL9eO7AEQyuUbV9RXK3fXMrjfN3IU6/exec';
 const GIFTS_ENDPOINT  = IS_STAGING ? GIFTS_ENDPOINT_TEST : GIFTS_ENDPOINT_LIVE;
 const GIFTS_CACHE_KEY = 'weddingGiftsCache';
 const GIFTS_CACHE_MS  = 3 * 60 * 1000;
