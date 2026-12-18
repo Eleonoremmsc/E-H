@@ -258,9 +258,58 @@ reported, never hidden.
 
 ### The gift list
 
-Three tabs, all created by `setupGiftList()`: **`Cadeaux`** (one row per
-gift, you edit it), **`Contributions`** (written by the site) and
-**`Config`** (the bank details).
+Four tabs in `GIFTS_SHEET_ID`: **`Cadeaux`** (one row per gift, she edits
+it), **`Contributions`** (written by the site), **`Config`** (the bank
+details) and **`Mode d'emploi`** (plain-French instructions for her, read by
+nobody and nothing else). `setupGiftList()` creates the first three on a
+blank book; the live book was built by restructuring her 352-row draft in
+place, so that function is now a fallback, not the thing that made it.
+
+**Her original draft is archived** as a separate Drive file,
+"Liste de mariage — brouillon d'origine (archive 18-12-2026)". The live book
+kept the same id, so nothing had to be re-pointed.
+
+`Cadeaux` columns, found by header name through `GIFT_COLS`, so they may be
+reordered: `ID | Publier | Catégorie | Cadeau | Marque | Description |
+Prix (€) | Image (URL) | Statut | Pièces | Notes | Lien produit`.
+
+**`Lien produit` and `Notes` are in the sheet and never in `GIFT_COLS`.**
+That is the only thing keeping them off the page, and it is deliberate twice
+over: the links are merchant pages, and the list is contributions, not
+purchases (§ "The gifts are contributions"); the notes are hers.
+
+**`Pièces` is a count of objects, not a multiplier.** `Prix (€)` is already
+the price of the whole lot — six mugs are one 185 € line, not 6 × 185 — so
+nothing anywhere multiplies the two. Her draft called it `Quantité`, which
+invited exactly that mistake.
+
+**`Publier` is a real checkbox and `Cadeaux` holds the planning list too.**
+`listGifts()` drops every unticked row, so the sheet can carry gifts that are
+not yet decided. Rows whose `Notes` start with `À ` (À DÉCIDER, À VÉRIFIER)
+are coloured amber and start unticked; a conditional format greys any
+unticked row. With no `Publier` column at all nothing is held back, so an
+older sheet still works.
+
+**The `LIBRE` row is the cagnotte libre and must not be deleted.** Its price
+is 0, which is what makes `listGifts()` mark it `libre`; `renderGifts()` then
+exempts it from both filters and `buildGiftFilters()` leaves its category out
+of the family pills (`g.prix > 0`), so "Cagnotte libre" never becomes a pill.
+
+**`Contributions` carries the gift twice: `Cadeau (ID)` and `Cadeau`.**
+`giftTotals()` keys on the id — names change, ids do not — while the name is
+there so the tab can be read without looking anything up. The split was made
+while the tab was still empty, which was the only cheap moment for it.
+
+⚠️ **`giftTotals()` must open `GIFTS_SHEET_ID`, not `SHEET_ID`.** It opened
+the RSVP book for a while. `getSheetByName('Contributions')` found nothing
+there, the function returned `{}`, and every gift read 0 € raised however
+much had come in — no error anywhere. Fixed; worth knowing, because the two
+ids sit in the same file and the failure is silent.
+
+`listGifts()` and `addContribution()` open the gifts tab with
+`getSheetByName(GIFTS_NAME)`, falling back to `getSheets()[0]`. They used the
+first tab outright, which would have published nothing the day a tab was
+dragged in front of `Cadeaux`.
 
 **The bank details live in `Config`, never in the repo.** The repo is public
 and git keeps a file after it is deleted. `listGifts()` sends the page only
@@ -487,7 +536,7 @@ than French** — test all three after any nav change, not just English.
 
 Three rules:
 
-1. **All three languages must stay in parity** — same keys, same count. Currently 297 each.
+1. **All three languages must stay in parity** — same keys, same count. Currently 308 each.
 2. **`applyLang()` assigns `textContent`, not `innerHTML`.** HTML entities render
    literally: write `&`, never `&amp;`. This has caused a visible bug before
    ("Trauung &amp; Empfang").

@@ -3109,7 +3109,7 @@ const CONFIG_NAME  = 'Config';
 
 const GIFT_HEADERS    = ['id', 'nom', 'description', 'categorie', 'prix',
                          'image_url', 'montant_recu', 'statut'];
-const CONTRIB_HEADERS = ['Référence', 'Reçu le', 'Cadeau', 'Montant', 'Statut',
+const CONTRIB_HEADERS = ['Référence', 'Reçu le', 'Cadeau (ID)', 'Cadeau', 'Montant', 'Statut',
                          'Nom', 'Email', 'Message', 'Moyen', 'Household', 'Note'];
 
 function setupGiftList() {
@@ -3164,12 +3164,15 @@ function giftConfig() {
 // Contributions tab rather than kept as a running total on Cadeaux: a
 // running total drifts the moment a row is edited or deleted by hand.
 function giftTotals() {
-  const sh = SpreadsheetApp.openById(SHEET_ID).getSheetByName(CONTRIB_NAME);
+  // GIFTS_SHEET_ID, not SHEET_ID: Contributions is a tab of the gift book.
+  // Opening the RSVP book instead found no tab, returned {}, and showed
+  // every gift as 0 € raised however much had come in.
+  const sh = SpreadsheetApp.openById(GIFTS_SHEET_ID).getSheetByName(CONTRIB_NAME);
   const out = {};
   if (!sh || sh.getLastRow() < 2) return out;
   const rows = sh.getDataRange().getValues();
   const head = rows[0].map(function (h) { return (h || '').toString().trim(); });
-  const cGift = head.indexOf('Cadeau'), cAmt = head.indexOf('Montant'),
+  const cGift = head.indexOf('Cadeau (ID)'), cAmt = head.indexOf('Montant'),
         cSt   = head.indexOf('Statut');
   rows.slice(1).forEach(function (r) {
     const id = (r[cGift] || '').toString().trim();
@@ -3237,7 +3240,10 @@ function giftColumn(head, key) {
 }
 
 function listGifts() {
-  const sh = SpreadsheetApp.openById(GIFTS_SHEET_ID).getSheets()[0];
+  // By name, not by position: the tab order is hers to rearrange, and a
+  // first tab that happened to be Config would publish nothing at all.
+  const ss = SpreadsheetApp.openById(GIFTS_SHEET_ID);
+  const sh = ss.getSheetByName(GIFTS_NAME) || ss.getSheets()[0];
   if (!sh) return { error: 'No gift tab found in the gift spreadsheet.' };
   const rows = sh.getDataRange().getValues();
   const head = rows[0].map(function (h) { return (h || '').toString().trim().toLowerCase(); });
@@ -3302,7 +3308,7 @@ function addContribution(data) {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: 'Bad email' };
 
   const ss = SpreadsheetApp.openById(GIFTS_SHEET_ID);
-  const gs = ss.getSheets()[0];
+  const gs = ss.getSheetByName(GIFTS_NAME) || ss.getSheets()[0];
   if (!gs) return { error: 'No gift list' };
 
   // The gift is looked up here, and its name and price come from the sheet —
@@ -3324,7 +3330,7 @@ function addContribution(data) {
   ensureHeaders(cs, CONTRIB_HEADERS);
 
   const ref = giftReferenceCode();
-  cs.appendRow([ref, new Date(), giftId, amount, 'Annoncé', name, email,
+  cs.appendRow([ref, new Date(), giftId, gift.nom, amount, 'Annoncé', name, email,
                 (data.message || '').toString(), (data.method || '').toString(),
                 (data.household || '').toString(), '']);
 
